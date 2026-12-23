@@ -1,0 +1,25 @@
+# Parcel Crew: Delivery Simulator — Kings Hill map data
+
+[Download the six map files and attribution notes (ZIP)](https://github.com/OfficialOzzy/parcel-crew-kings-hill-map/archive/refs/heads/main.zip). The adapted database is available free of charge under ODbL 1.0.
+
+**Data checked 23 December 2026.** The provisional boundary is the [Kings Hill civil parish](https://www.openstreetmap.org/relation/2329420). Buildings use their footprint centres. Roads have 10 m of edge allowance, extended to 30 m for the A228, Tower View and Teston Road to retain approach lanes and complete roundabouts. Confirm the built-up area, properties at its edge and newer developments with a local player before release. No on-site survey has taken place.
+
+## What is in the place
+
+| Layer | Coverage and limits |
+| --- | --- |
+| [Driving network](src/shared/Streets.json) | 55.45 km of mapped centrelines, including service lanes and both sides of divided roads. 158 distinct street names. The depot and its 168 m link south of Discovery Drive are fictional. Widths are estimates by road class and lanes. Roundabout connections extend to the junction even outside the edge allowance. |
+| [Paths](src/server/Paths.json) | 924 lines including footways, driveways, parking aisles and disconnected or restricted links. Paths are trimmed at walls. The sat-nav excludes these lines. Ames Way has a motor vehicle restriction, Tempest Road is tagged private and Lavenders Road is disconnected. The router follows one-way tags and roundabout direction. It does not process turn restriction relations. Steering is manual; wrong-way driving is possible. Check gates, turns and stopping rules locally. |
+| [Terrain](src/shared/Elevations.json) | British National Grid, 0.28 m per stud horizontally and vertically. The origin is E567809.935 N154840.6 at 98 m elevation. East is +X and north is −Z. The 1 m terrain raster is averaged onto a 44.8 m grid with triangular interpolation. The yard is levelled and grass lowered slightly for road clearance. Small banks and kerbs are approximations. |
+| [Buildings](src/server/Buildings.json) | 1,209 OpenStreetMap and 1,852 additional OS outlines before filtering. Five footprints under 6 m² were excluded. The remaining 3,056 models include 2,486 house models, garages and commercial blocks. Terraces may be grouped. Outlines are fitted rectangles, sometimes reduced to clear roads, paths and adjacent buildings. |
+| [Delivery rounds](src/server/Rounds.json) | Ten pools of 36 fixed stops across 97 streets. 67 stops use mapped numbers; 293 use `KH` game codes. Bays, front paths and door positions are gameplay estimates. Codes are fixed within this map revision. No resident details or private interiors are included. |
+| [Scenery](src/server/Planting.json) | 1,318 tree locations from map points and sampled canopy, 158 lamp points, 25 mini-roundabouts and one parking aisle turning circle. The driving network includes two public turning heads on Garden Way. Grass, materials, façades, roof styles and windows are procedural. The control tower has a custom model at its mapped location; Churchill Square and Liberty Square use simplified blocks. |
+
+The van, bay, route arrows and deadlines use the same street network. The server groups ground, roads, junctions and pavements into 160-stud tiles that stream together. If a nearby tile is late, the client builds a temporary copy from the shared elevations and street data and removes it as soon as the server tile arrives. House façades are built in small batches, with rooflines alone on distant houses.
+
+## Sources and distribution
+
+- Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), licensed under the [Open Database Licence 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The six generated JSON files listed above are offered as the adapted map database under ODbL 1.0.
+- Contains Ordnance Survey data © Crown copyright and database right 2026. [OS OpenMap Local](https://osdatahub.os.uk/downloads/open/OpenMapLocal), TQ building layer, Nottingham Drive centreline and road-name cross-checks, [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Nottingham Drive is classified as restricted local access. The game assumes delivery access from the Warwick Way loop. Check this entrance and the western spur locally before release.
+- Contains Environment Agency information © Environment Agency and/or database right. [2022 composite DTM](https://environment.data.gov.uk/dataset/13787b9a-26a4-4775-8523-806d13af58fc) and [last-return DSM](https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178), modified, Open Government Licence v3.0. Differences between the two rasters estimate building and canopy height. Survey dates vary and can predate recent construction.
+- [Historic England listing 1390914](https://historicengland.org.uk/listing/the-list/list-entry/1390914) cross-checks the control tower location and design. No third-party photos, map tiles or street imagery are shipped.
